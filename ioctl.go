@@ -33,7 +33,7 @@ func ioctl(fd uintptr, c ioctl_e, ptr interface{}) error {
 	//fmt.Printf("%s :: %d bytes\n", c, reflect.TypeOf(ptr).Elem().Size())
 	_, _, e := syscall.Syscall(syscall.SYS_IOCTL, fd, uintptr(c), p)
 	if e != 0 {
-		return fmt.Errorf("%s failed: %v", c, e)
+		return fmt.Errorf("%s failed: %w", c, e)
 	}
 	return nil
 }
