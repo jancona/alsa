@@ -59,7 +59,7 @@ func (device *Device) NegotiateChannels(channels ...int) (int, error) {
 		}
 	}
 
-	return 0, fmt.Errorf("Channel count negotiation failure: %v", err)
+	return 0, fmt.Errorf("Channel count negotiation failure: %w", err)
 }
 
 func (device *Device) NegotiateRate(rates ...int) (int, error) {
@@ -81,7 +81,7 @@ func (device *Device) NegotiateRate(rates ...int) (int, error) {
 		}
 	}
 
-	return 0, fmt.Errorf("Rate negotiation failure: %v", err)
+	return 0, fmt.Errorf("Rate negotiation failure: %w", err)
 }
 
 func (device *Device) NegotiateFormat(formats ...FormatType) (FormatType, error) {
@@ -103,7 +103,7 @@ func (device *Device) NegotiateFormat(formats ...FormatType) (FormatType, error)
 		}
 	}
 
-	return 0, fmt.Errorf("Format negotiation failure: %v", err)
+	return 0, fmt.Errorf("Format negotiation failure: %w", err)
 }
 
 func (device *Device) NegotiateBufferSize(buffer_sizes ...int) (int, error) {

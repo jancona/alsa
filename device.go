@@ -165,7 +165,7 @@ func (device *Device) Debug(v bool) {
 // For capture devices, this stops recording and discards unread data.
 func (device *Device) Drain() error {
 	if err := ioctl(device.fh.Fd(), ioctl_encode(0, 0, cmdPCMDrain), nil); err != nil {
-		return fmt.Errorf("Device drain failure: %v", err)
+		return fmt.Errorf("Device drain failure: %w", err)
 	}
 	return nil
 }
@@ -174,7 +174,7 @@ func (device *Device) Drain() error {
 // The stream transitions to the SETUP state.
 func (device *Device) Drop() error {
 	if err := ioctl(device.fh.Fd(), ioctl_encode(0, 0, cmdPCMDrop), nil); err != nil {
-		return fmt.Errorf("Device drop failure: %v", err)
+		return fmt.Errorf("Device drop failure: %w", err)
 	}
 	return nil
 }
@@ -230,7 +230,7 @@ func (device *Device) Prepare() error {
 	}
 
 	if err := ioctl(device.fh.Fd(), ioctl_encode(0, 0, cmdPCMPrepare), nil); err != nil {
-		return fmt.Errorf("Device prepare failure: %v", err)
+		return fmt.Errorf("Device prepare failure: %w", err)
 	}
 
 	return nil
